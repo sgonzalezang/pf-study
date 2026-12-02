@@ -1,5 +1,5 @@
 /* STCL Fall 2026 — network-first shell SW. Bump CACHE to force-update installed PWAs. */
-const CACHE="stcl-contracts-v1";
+const CACHE="stcl-contracts-v2";
 self.addEventListener("install",e=>{self.skipWaiting();});
 self.addEventListener("activate",e=>{e.waitUntil(
   caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
